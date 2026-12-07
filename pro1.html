@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="pro1.css">
+  <script src="pro1.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header class="header">
+      <p class="eyebrow">A classic showdown</p>
+      <h1>Rock <span>Paper</span> Scissors</h1>
+      <p class="subtitle">Pick your move and see if you can beat the computer.</p>
+    </header>
+
+    <section class="scoreboard" aria-label="Score">
+      <div class="score">
+        <span class="score-label">YOU</span>
+        <strong id="player-score" aria-live="polite">0</strong>
+      </div>
+      <div class="score-divider" aria-hidden="true">:</div>
+      <div class="score">
+        <span class="score-label">COMPUTER</span>
+        <strong id="computer-score" aria-live="polite">0</strong>
+      </div>
+    </section>
+
+    <section class="round" aria-live="polite" aria-atomic="true">
+      <div class="pick">
+        <span class="pick-label">YOUR PICK</span>
+        <span class="pick-emoji" id="player-pick" aria-hidden="true">❔</span>
+        <span class="pick-name" id="player-pick-name">Ready?</span>
+      </div>
+      <div class="versus" aria-hidden="true">VS</div>
+      <div class="pick">
+        <span class="pick-label">COMPUTER'S PICK</span>
+        <span class="pick-emoji" id="computer-pick" aria-hidden="true">❔</span>
+        <span class="pick-name" id="computer-pick-name">Waiting...</span>
+      </div>
+    </section>
+
+    <p class="result" id="result">Make your move!</p>
+    <p class="instructions" id="instructions">Choose a move with your hand or the buttons</p>
+
+    <section class="camera-panel" aria-label="Play using hand gestures">
+      <div class="camera-heading">
+        <div>
+          <h2>Play with your camera</h2>
+          <p>Show ✊ rock, ✋ paper, or ✌️ scissors to the camera.</p>
+        </div>
+        <button class="camera-toggle" id="camera-toggle" type="button">Start camera</button>
+      </div>
+      <div class="camera-view" id="camera-view">
+        <video id="camera" autoplay playsinline muted aria-label="Camera preview"></video>
+        <div class="camera-placeholder" id="camera-placeholder" aria-hidden="true">
+          <span>📷</span>
+          <span>Your camera preview will appear here</span>
+        </div>
+      </div>
+      <p class="camera-status" id="camera-status" role="status">Camera is off. You can still use the buttons below.</p>
+      <p class="camera-note">Allow camera access when prompted. Camera play requires HTTPS or localhost and an internet connection to load hand tracking.</p>
+    </section>
+
+    <section class="choices" aria-label="Choose your move">
+      <button class="choice" type="button" data-choice="rock" aria-label="Choose rock">
+        <span aria-hidden="true">✊</span>
+        <span>Rock</span>
+      </button>
+      <button class="choice" type="button" data-choice="paper" aria-label="Choose paper">
+        <span aria-hidden="true">✋</span>
+        <span>Paper</span>
+      </button>
+      <button class="choice" type="button" data-choice="scissors" aria-label="Choose scissors">
+        <span aria-hidden="true">✌️</span>
+        <span>Scissors</span>
+      </button>
+    </section>
+
+    <button class="reset" id="reset" type="button">↻ <span>Reset score</span></button>
+    <footer>First to play wins. Good luck!</footer>
+  </main>
+</body>
+</html>
